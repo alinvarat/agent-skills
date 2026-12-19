@@ -1,6 +1,6 @@
 ---
 name: design-critique
-description: Get structured design feedback on usability, hierarchy and consistency from a Figma link, screenshot or mockup, at any stage from exploration to final polish.
+description: "Give structured design feedback on usability, hierarchy and consistency from a Figma link, screenshot or mockup without editing code. Use on \"วิจารณ์ดีไซน์\", \"design critique\", mockup review. For fixing the page use site-rework."
 argument-hint: "<Figma URL, screenshot, or description>"
 ---
 
@@ -10,7 +10,7 @@ argument-hint: "<Figma URL, screenshot, or description>"
 
 Get structured design feedback across multiple dimensions.
 
-Use this workflow when the deliverable is design feedback. Use `ui-ux-pro-max` when implementation needs design-system or stack-specific lookup.
+Use this workflow when the deliverable is design feedback. Use `ui-ux-pro-max` only when a specific design-system or stack lookup is needed.
 
 ## Usage
 

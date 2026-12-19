@@ -1,11 +1,14 @@
 ---
 name: site-rework
-description: Change, extend or fix an existing multi-page website, web demo or back-office demo so every page stays consistent with what the site promises and looks finished on desktop and mobile. Use for edits to a live site, "แก้เว็บ", "ปรับหน้า", "เว็บดูลวก", "ไม่สอดคล้อง", redesign of existing pages and demos. Not for a brand-new site from nothing or a 360 tour (photo-tour-360).
+description: "Change, extend or fix an existing multi-page website, web demo or back office so every page stays consistent on desktop and mobile. Use on \"แก้เว็บ\", \"ปรับหน้า\", \"เว็บดูลวก\", \"ไม่สอดคล้อง\". Not for brand-new sites (hallmark) or 360 tours (photo-tour-360)."
 ---
 
 # Rework an existing website without breaking its concept
 
 A site is one product. Every page, demo and back office must tell the same story, use the same words and look finished at 1440 and 390 px. Patching the one screen the user pointed at is the failure this skill prevents.
+
+## Small change (no defect reported)
+When the user asks for one named change (a word, a colour, one block) and does not complain about quality: edit the shared source once, open that page and every page using the same template at 1440 and 390, and report. Do not write a promise sheet or load other skills. Anything below applies when a defect or inconsistency is reported, or the change adds a page, feature or demo.
 
 ## Stop rule
 When the user reports a defect, or says the work is sloppy or inconsistent, stop editing. Do not patch that screenshot alone. Run steps 1–4 on the whole site, show the defect list in Thai, then fix.

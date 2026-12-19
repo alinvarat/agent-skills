@@ -150,10 +150,10 @@ echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab
 sudo sysctl vm.swappiness=10
 echo "vm.swappiness=10" | sudo tee -a /etc/sysctl.d/99-swappiness.conf
 
-# Tune PHP-FPM — lower pm.max_children (see linux-webstack)
+# Tune PHP-FPM — lower pm.max_children
 sudo nano /etc/php/8.3/fpm/pool.d/www.conf
 
-# Tune MySQL innodb_buffer_pool_size (see linux-webstack)
+# Tune MySQL innodb_buffer_pool_size
 sudo nano /etc/mysql/mysql.conf.d/mysqld.cnf
 ```
 
@@ -706,8 +706,8 @@ Use when a service runs but behaves wrong, a process is **hung**, something is
 This branch is a fast field guide. The **full deep-dive** — BPF filters, pcap
 ring buffers, snaplen, offline tshark/Wireshark analysis, the deleted-but-open
 file recovery, and the "why is this process hung" workflow — lives in
-[`packet-capture-and-tracing.md`](packet-capture-and-tracing.md). The
-`sk-capture` fast-path script wraps a safe, bounded `tcpdump -w`.
+[`packet-capture-and-tracing.md`](packet-capture-and-tracing.md). Always bound a
+capture yourself (`-c <packets>` or `-G <seconds> -W 1`) and write to a file with `-w`.
 
 ### lsof — what holds this file or port
 
@@ -743,7 +743,7 @@ sudo tcpdump -i any -nn 'tcp port <port> and host <client>'
 #   SYN → RST            → port closed / service down (Branch 4)
 #   SYN-ACK leaves but client times out → broken return path / asymmetric routing
 
-# Capture to a pcap for offline analysis (or use the sk-capture wrapper)
+# Capture to a pcap for offline analysis (bounded with -c, for example -c 1000)
 sudo tcpdump -i any -nn -w /tmp/cap.pcap 'port 443'
 tcpdump -nn -r /tmp/cap.pcap          # read it back
 ```

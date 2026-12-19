@@ -12,7 +12,7 @@ Exceptions (ask the user first): throwaway prototypes, generated code, configura
 1. **Red.** Write one test for one behavior, with a name that states the behavior, using real code (mocks only when unavoidable). Before writing it, name the production change whose absence would make it fail.
 2. **Verify red (mandatory).** Run it. It must fail (not error) with the expected message because the feature is missing. Passes immediately: you test existing behavior, fix the test. Errors: fix until it fails correctly.
 3. **Green.** Write the simplest code that passes. No extra options, no refactoring beyond the test.
-4. **Verify green (mandatory).** The new test passes, and the project's whole suite passes (bare `pytest`, `npm test`, `cargo test`, whatever the repo uses), output without warnings. Any failure the run shows, even one you did not cause, is named in your report. A scope statement bounds the deliverable, not the verification.
+4. **Verify green (mandatory).** The new test and the tests of the code you touched pass, output without warnings. Run the project's whole suite (bare `pytest`, `npm test`, `cargo test`, whatever the repo uses) once before delivery, after your last edit; after a later fix, recheck only what it touched. Any failure a run shows, even one you did not cause, is named in your report. A scope statement bounds the deliverable, not the verification.
 5. **Refactor** only while green: remove duplication, improve names, no new behavior. Repeat with the next failing test.
 
 ## Test rules
@@ -26,4 +26,4 @@ Exceptions (ask the user first): throwaway prototypes, generated code, configura
 "too simple to test"; "I'll test after" (a test written after passes at once and proves nothing); "already tested manually" (no record, not repeatable); "deleting hours of work is wasteful" (sunk cost); "keep it as reference"; "TDD is dogmatic here"; "this case is different". Hard to test means hard to use: change the design.
 
 ## Done checklist
-Every new function has a test; each test was seen failing for the right reason; code is minimal; whole suite is green; edge cases and error paths are covered. A box that cannot be ticked means the cycle was skipped: redo it.
+Every new function has a test; each test was seen failing for the right reason; code is minimal; whole suite was green on the final run; edge cases and error paths are covered. A box that cannot be ticked means the cycle was skipped: redo it.

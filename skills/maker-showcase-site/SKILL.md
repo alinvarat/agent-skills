@@ -1,6 +1,6 @@
 ---
 name: maker-showcase-site
-description: Build or fix the user's personal/PULSE showcase website (alinvarat.github.io) or GitHub profile, including 3D robots and boards made from the user's real FreeCAD, KiCad or EasyEDA files. Use for bio/link pages, portfolio pages, 3D product scenes and publishing work to GitHub.
+description: Build or fix the user's personal/PULSE showcase website (alinvarat.github.io) or GitHub profile, including 3D robots and boards made from the user's real FreeCAD, KiCad or EasyEDA files. Use for bio/link pages, portfolio pages, 3D product scenes and publishing work to GitHub. Not for lodging room tours (threejs-archviz).
 ---
 
 # Maker showcase site

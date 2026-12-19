@@ -1,6 +1,6 @@
 ---
 name: clear-glass-ui
-description: Style UI controls as clear, see-through smoked glass with white text floating over a full-screen photo, video, 360° panorama or 3D scene. Use when the user asks for a transparent, see-through or glass UI ("โปร่งแสง", "ใสๆ", "UI transparent") over imagery. Not for UI on plain backgrounds or text-heavy pages.
+description: "Style UI controls as clear smoked glass with white text floating over full-screen photos, video, 360° panoramas or 3D scenes. Use on \"โปร่งแสง\", \"ใสๆ\", \"UI transparent\", glass UI over imagery. Not for plain backgrounds or text-heavy pages."
 ---
 
 # Clear-glass UI over imagery

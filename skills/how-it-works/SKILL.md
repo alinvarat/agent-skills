@@ -15,5 +15,5 @@ Read-only. Two modes: **Explain** (default) and **Critique** (user asks for prob
 
 ## Critique
 1. Run Explain first.
-2. Spawn three read-only critics in one message, each given the explanation, the file paths and [critique-rubric](references/critique-rubric.md), using [critic-prompt](references/critic-prompt.md): critic A on Opus, critic B on Sonnet, critic C on Sonnet with the Evolution and Complexity lenses only. Different Claude models are intentional.
+2. Spawn three read-only critics in one message, each given the explanation, the file paths and [critique-rubric](references/critique-rubric.md), using [critic-prompt](references/critic-prompt.md): critic A with the full rubric, critic B with Abstraction fit, Data model and Boundary discipline only, critic C with the Evolution and Complexity lenses only. Use Sonnet by default (a stronger model for critic A only when quota allows). Different lenses keep them independent.
 3. Judge as a pragmatic lead. Sort findings into Act on, Consider, Noted, Dismissed with one line of reasoning each. Show the explanation first, then the verdict. An empty critique is a valid result.

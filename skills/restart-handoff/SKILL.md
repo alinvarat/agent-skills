@@ -4,6 +4,8 @@ description: Hand off to a new chat on เริ่มใหม่ or another re
 ---
 
 # Restart handoff
+Laptop only (needs gnome-terminal and the desktop).
+
 Use only for a chat handoff. A prompt/summary-only request does not launch a session or trigger a save by itself.
 
 1. Read any saved memory or notes available and inspect relevant project state. For a move-chat request, save the context once here before launching (if a memory mechanism exists). Acknowledge already saved records and update only new information. Save verified results, user decisions, exact artifact paths, unfinished work, blockers and next steps; never invent prior history or include secrets.

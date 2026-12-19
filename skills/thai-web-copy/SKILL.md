@@ -1,6 +1,6 @@
 ---
 name: thai-web-copy
-description: Write, review or fix Thai text on websites, demos, back offices and sales pages so every line is clear, concrete and sounds like a Thai person talking. Use on "คำงง", "ใช้คำไม่รู้เรื่อง", "อ่านแล้วไม่เข้าใจ", "ตรวจคำในเว็บ", "เขียนข้อความหน้าเว็บ", or before shipping any page with Thai copy. Not for English-only copy, legal text or quotations.
+description: "Write or fix clear, natural Thai copy for websites, demos, back offices and sales pages. Use on \"คำงง\", \"ใช้คำไม่รู้เรื่อง\", \"ตรวจคำในเว็บ\", \"เขียนข้อความหน้าเว็บ\", or before shipping Thai UI copy. Covers Thai UI strings too (errors, empty states, buttons). Not for English-only copy (ux-copy for UI, copywriting for marketing), legal text or quotations."
 ---
 
 # Thai web copy
@@ -35,7 +35,7 @@ Browsers break Thai between dictionary words, so a phrase like "วิลล่�
 2. When the site has a translation lookup keyed by Thai text, strip `⁠` before the lookup.
 3. Write copy with a space between phrases, the way Thai is written by hand. A phrase longer than about 22 letters may still break inside; shorten it or add a space at a natural pause.
 4. Check: `node "<skill>/scripts/thai-breaks.mjs" <base_url> <pages,comma> 390` must list no break inside a short phrase. A word the browser splits badly shows with `node "<skill>/scripts/thai-breaks.mjs" --seg "<text>"`; reword it (for example "สดกลางคืน" splits as "สดก|ลาง", so write "สดตอนค่ำ").
-5. Then run the layout audit (`site-rework`) at 1440 and 390: the fix must not add `CLIP` or `HALF-EMPTY` lines.
+5. Then run `node "<site-rework skill dir>/scripts/site-audit.mjs" <base_url> <pages,comma> "<scratch>/audit"` (it checks 1440 and 390; no need to load the whole site-rework skill): the fix must not add `CLIP` or `HALF-EMPTY` lines.
 
 ## Write new copy
 Write the fact first, then the feeling if room is left. Check each line against the rules before handing it over.

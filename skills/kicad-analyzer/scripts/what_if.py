@@ -26,8 +26,9 @@ from dataclasses import dataclass
 
 # Allow imports from same directory and spice scripts
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                                "..", "..", "spice", "scripts"))
+for _sp in ("spice-simulation", "spice"):  # folder is spice-simulation in this library
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                    "..", "..", _sp, "scripts"))
 
 from kicad_core.values import parse_value
 from kicad_core.render import fmt_g4, fmt_signed, severity_bucket
@@ -1362,8 +1363,12 @@ def _run_emc_preview(analysis: dict, patched_json: dict,
     import subprocess
     import tempfile
 
-    emc_script = os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                              "..", "..", "emc", "scripts", "analyze_emc.py")
+    emc_script = None
+    for _emc in ("emc-precompliance", "emc"):  # folder is emc-precompliance in this library
+        emc_script = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                  "..", "..", _emc, "scripts", "analyze_emc.py")
+        if os.path.exists(emc_script):
+            break
     if not os.path.exists(emc_script):
         print("Warning: analyze_emc.py not found, skipping EMC preview", file=sys.stderr)
         return None

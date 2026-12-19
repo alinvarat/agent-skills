@@ -1,6 +1,6 @@
 ---
 name: photo-tour-360
-description: Build a phone-first 360° photo walk-through for a homestay, hotel or other lodging from equirectangular panoramas, or from ordinary photos such as those on the property's Facebook page, with arrows between places, a site plan, room list and a book-by-chat (Messenger/LINE) sheet, styled with clear see-through glass UI. Use when the user wants a 360/VR photo tour, virtual walk-through or "ทัวร์ 360" of a real place, or a sales demo of one. Not for code-built 3D rooms (threejs-archviz).
+description: "Build a phone-first 360° photo walk-through for homestays/hotels from panoramas or ordinary photos (arrows, site plan, room list, chat booking, clear glass UI). Use on \"ทัวร์ 360\", 360/VR tour. Not for code-built 3D (threejs-archviz)."
 ---
 
 # 360° photo tour for a lodging

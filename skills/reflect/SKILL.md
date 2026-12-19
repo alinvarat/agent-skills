@@ -1,9 +1,10 @@
 ---
 name: reflect
-description: Review the current conversation for mistakes, corrections, user preferences, gotchas and repeated manual steps, then propose where each lesson belongs (memory, a skill, a script or check). Use only on the user's request: "reflect", "สรุปบทเรียน", "ถอดบทเรียน".
+description: "Review THIS conversation for mistakes, corrections, preferences, gotchas and repeated manual steps, then propose where each lesson belongs. Use only when the user asks: \"reflect\", \"สรุปบทเรียน\", \"ถอดบทเรียน\". Not for past chats (ruminate) or a record audit (meditate)."
 ---
 
 # Reflect
+Scope: only the current chat, on request. Past chats are `ruminate`; auditing saved records is `meditate`.
 Never run on your own. The user's request to reflect authorizes proposing and saving lessons through the `memory` skill's rules; completion of a task alone does not.
 
 1. Read `<memory-root>/index.md`, then `rg` the keywords of each candidate lesson in `memory/indexes/` and `memory/preferences/`, so you do not re-record known facts. A missing file is reported, not invented.

@@ -1,6 +1,6 @@
 ---
 name: emc-precompliance
-description: EMC pre-compliance risk analysis of a KiCad PCB (ground planes, decoupling, I/O filtering, clock routing, diff-pair skew, return paths, ESD) against FCC Part 15, CISPR 32/25, MIL-STD-461G, with a severity-ranked report and test plan. Use on "will this pass FCC/CE", "check my EMC", "is my ground plane okay". A risk screen, not a compliance prediction.
+description: "EMC pre-compliance risk screen of a KiCad PCB (ground planes, decoupling, filtering, clocks, return paths, ESD) against FCC Part 15, CISPR 32/25 and MIL-STD-461G. Use on \"will this pass FCC/CE\", \"check my EMC\", \"ตรวจ EMC\". Risk screen, not certification."
 ---
 
 > Install notes (this library): distributor skills (`digikey`, `mouser`, `lcsc`, `element14`, `bom`, `pcbway`) are not installed here; use `jlcpcb-parts-matcher`, `ee-datasheet-master`, `pcb-fab-prep` instead. Scripts find the shared helpers by themselves; run them with plain `python3 <script>`. Work on a copy of the board in the scratch directory; never write analysis output into the project folder unless asked.
@@ -10,6 +10,13 @@ description: EMC pre-compliance risk analysis of a KiCad PCB (ground planes, dec
 Automated EMC risk analysis for KiCad PCB designs. Identifies the most common causes of EMC test failures using geometric rule checks, analytical emission formulas, and optional SPICE simulation.
 
 **This is a risk analyzer, not a compliance predictor.** It catches ~70% of common EMC design mistakes before fabrication. It cannot guarantee FCC/CISPR compliance — only a calibrated measurement in an accredited lab can do that. But it can reduce the first-spin failure rate from ~50% toward ~20-30%, potentially saving $5K-$50K per avoided board respin.
+
+**Set the base paths once per shell:**
+
+```bash
+EM="$HOME/.claude/skills/emc-precompliance"
+KA="$HOME/.claude/skills/kicad-analyzer"
+```
 
 ## Related Skills
 
@@ -33,45 +40,25 @@ Automated EMC risk analysis for KiCad PCB designs. Identifies the most common ca
 ### Step 1: Run the analyzers
 
 ```bash
-python3 <skills-root>/kicad-analyzer/scripts/analyze_schematic.py design.kicad_sch --analysis-dir analysis/
-python3 <skills-root>/kicad-analyzer/scripts/analyze_pcb.py design.kicad_pcb --full --schematic analysis/<run_id>/schematic.json --analysis-dir analysis/
+python3 "$KA/scripts/analyze_schematic.py" design.kicad_sch --analysis-dir analysis/
+python3 "$KA/scripts/analyze_pcb.py" design.kicad_pcb --full --schematic analysis/<run_id>/schematic.json --analysis-dir analysis/
 ```
 
 ### Step 2: Run EMC analysis
 
-Pass `--analysis-dir analysis/` — the script auto-resolves `schematic.json`
-and `pcb.json` from the manifest's current run, and writes `emc.json` into
-the same folder so the manifest tracks it.
+Pass `--analysis-dir analysis/`: the script auto-resolves `schematic.json` and `pcb.json` from the manifest's current run and writes `emc.json` into the same folder so the manifest tracks it. Explicit `--schematic/-s` and `--pcb/-p` are accepted (and needed to point at a non-current run). `--output/-o` writes one-off JSON (bypasses the cache).
 
 ```bash
-# Recommended: auto-resolve inputs from the current run
-python3 <skills-root>/emc-precompliance/scripts/analyze_emc.py --analysis-dir analysis/
-
-# Equivalent — explicit paths still accepted (and required if you want to
-# point at a non-current run or override one input)
-python3 <skills-root>/emc-precompliance/scripts/analyze_emc.py \
-    --schematic analysis/<run_id>/schematic.json \
-    --pcb analysis/<run_id>/pcb.json \
-    --analysis-dir analysis/
-
-# One-off JSON (bypasses the cache)
-python3 <skills-root>/emc-precompliance/scripts/analyze_emc.py --schematic schematic.json --pcb pcb.json --output emc.json
-
-# SPICE-enhanced (improved PDN accuracy)
-python3 <skills-root>/emc-precompliance/scripts/analyze_emc.py --analysis-dir analysis/ --spice-enhanced
-
-# Select target standard
-python3 <skills-root>/emc-precompliance/scripts/analyze_emc.py --analysis-dir analysis/ --standard cispr-class-b
-
-# Select target market (sets all applicable standards)
-python3 <skills-root>/emc-precompliance/scripts/analyze_emc.py --analysis-dir analysis/ --market eu
-
-# Filter by severity (high = error findings only)
-python3 <skills-root>/emc-precompliance/scripts/analyze_emc.py --analysis-dir analysis/ --severity high
-
-# Human-readable text output
-python3 <skills-root>/emc-precompliance/scripts/analyze_emc.py --analysis-dir analysis/ --text
+python3 "$EM/scripts/analyze_emc.py" --analysis-dir analysis/                       # recommended
+python3 "$EM/scripts/analyze_emc.py" -s schematic.json -p pcb.json --output emc.json   # one-off
+python3 "$EM/scripts/analyze_emc.py" --analysis-dir analysis/ --spice-enhanced      # better PDN accuracy; needs ngspice/LTspice/Xyce
+python3 "$EM/scripts/analyze_emc.py" --analysis-dir analysis/ --standard cispr-class-b
+python3 "$EM/scripts/analyze_emc.py" --analysis-dir analysis/ --market eu           # sets all applicable standards
+python3 "$EM/scripts/analyze_emc.py" --analysis-dir analysis/ --severity high       # high = error findings only
+python3 "$EM/scripts/analyze_emc.py" --analysis-dir analysis/ --text                # human-readable
 ```
+
+Other flags: `--compact` (omit INFO findings), `--stage {schematic,layout,pre_fab,bring_up}`, `--audience {designer,reviewer,manager}`, `--config FILE`, `--schema`.
 
 ### Optional: Screen supplied harmonic lines against supplied limits
 
@@ -80,7 +67,7 @@ For spectral lines that are already expressed as RMS dBµV, dBµV/m, or dBµA, u
 **Limit values must come from the user.** Build a limit profile only from limit values the user provides, together with their source (for example a standard's edition and table or clause, where applicable), and record that source in `source.citation`. Never write limit tables from memory or fill in missing bands, detectors, or units; if the user has not supplied limits, ask for them instead of running the screen.
 
 ```bash
-python3 <skills-root>/emc-precompliance/scripts/analyze_harmonic_limits.py \
+python3 "$EM/scripts/analyze_harmonic_limits.py" \
   --spectrum harmonic-lines.json \
   --limits limit-profile.json \
   --limit-column peak \
@@ -91,105 +78,24 @@ This command is separate from `analyze_emc.py`. It does not calculate a spectrum
 
 ### Step 3: Interpret results
 
-Read the JSON report and incorporate findings into the design review. Each finding has a severity, rule ID, description, and actionable recommendation. See "Interpreting Results" below.
-
-## What Gets Checked
-
-44 rule IDs across 18 categories. Each rule has a specific threshold, rationale, and source citation — see `references/pcb-emc-rules.md` for full details.
-
-| Category | Rules | What it detects |
-|----------|-------|-----------------|
-| **Ground plane** | GP-001 to GP-005 | Signal crossing voids or plane splits, zone fragmentation, missing ground planes, low fill ratio, multiple ground domains |
-| **Decoupling** | DC-001 to DC-003 | Cap too far from IC, IC with no decoupling cap, cap too far from via |
-| **I/O filtering** | IO-001, IO-002 | Connector without filtering, insufficient ground pins |
-| **Switching EMC** | SW-001 to SW-003 | Harmonic overlap, switching node copper area, input cap loop area |
-| **Clock routing** | CK-001 to CK-004 | Clock on outer layer, long trace, clock near connector, no ground pour near a crystal |
-| **Via stitching** | VS-001 | Ground via spacing exceeds λ/20 at highest frequency |
-| **Stackup** | SU-001 to SU-003 | Adjacent signal layers, signal far from reference plane, thin interplane capacitance |
-| **Diff pair** | DP-001 to DP-004 | Intra-pair skew vs protocol limits, CM radiation, reference plane change, outer layer routing |
-| **Board edge** | BE-001 to BE-003 | Signal near edge, incomplete ground pour ring, connector area stitching |
-| **PDN impedance** | PD-001 to PD-004 | Anti-resonance peaks, distributed rail impedance at IC load points, cross-rail coupling from downstream switching regulators |
-| **Return path** | RP-001 | Layer transition via without nearby ground stitching via |
-| **Crosstalk** | XT-001 | 3H spacing violation, aggressor-victim pairs |
-| **EMI filter** | EF-001, EF-002 | Filter cutoff too close to switching frequency (analytical) |
-| **ESD path** | ES-001, ES-002 | TVS too far from connector, insufficient ground vias near TVS |
-| **Thermal-EMC** | TH-001, TH-002 | MLCC DC bias derating (SRF shift), ferrite near heat source |
-| **Shielding** | SH-001 | Connector aperture slot resonance near emission source |
-| **Emission estimates** | EE-001, EE-002 | Board cavity resonance, switching harmonic envelope |
-| **Inductor leakage** | ML-001 | Unshielded or unknown-shielding switching inductor within 15 mm of an ADC, op-amp, crystal or RF part |
-
-**Advisory outputs** (not findings):
-- **Pre-compliance test plan** — frequency band prioritization, interface risk ranking, near-field probe points
-- **Regulatory coverage** — market-to-standards mapping, coverage matrix (what the tool checks vs what requires lab testing)
-
-## Output Format
-
-```json
-{
-  "summary": {
-    "total_findings": 27, "categories_checked": 12,
-    "active": 27, "suppressed": 0,
-    "by_severity": {"error": 2, "warning": 10, "info": 15},
-    "emc_risk_score": 73
-  },
-  "target_standard": "fcc-class-b",
-  "findings": [
-    {
-      "category": "ground_plane",
-      "severity": "error",
-      "rule_id": "GP-001",
-      "summary": "Signal crosses ground plane void",
-      "description": "Net SPI_CLK crosses a 3.2mm gap in GND on In1.Cu",
-      "components": ["U3", "U7"],
-      "nets": ["SPI_CLK"],
-      "recommendation": "Route around the gap, or fill the void"
-    }
-  ],
-  "per_net_scores": [
-    {"net": "SPI_CLK", "score": 79, "finding_count": 3, "rules": ["GP-001", "CK-001", "BE-001"]}
-  ],
-  "test_plan": {
-    "frequency_bands": [{"band": "30-88 MHz", "risk_level": "high", "source_count": 12}],
-    "interface_risks": [{"connector": "J1", "protocol": "USB", "risk_score": 8}],
-    "probe_points": [{"ref": "L1", "x": 45.2, "y": 32.1, "reason": "switching inductor"}]
-  },
-  "regulatory_coverage": {
-    "market": "us",
-    "applicable_standards": ["FCC Part 15 Class B"],
-    "coverage_matrix": [{"standard": "...", "coverage": "partial", "note": "..."}]
-  }
-}
-```
-
-### Severity Levels
+Read the JSON report and incorporate findings into the design review. Each finding has a severity, rule ID, description, and actionable recommendation. Rule list (44 rule IDs, 18 categories), output format, risk score and per-category interpretation are in `references/rules-output-interpretation.md`.
 
 | Severity | Meaning | Action |
 |----------|---------|--------|
 | **error** | Likely to cause an EMC failure | Fix before fabrication |
 | **warning** | May cause issues depending on specifics | Review and assess |
-| **info** | Informational — frequencies, estimates, good practice | Useful for lab prep |
+| **info** | Informational: frequencies, estimates, good practice | Useful for lab prep |
 
-`--severity` takes `error`, `warning` or `info`, or the older five-level names: `critical` and `high` keep `error` findings, `medium` keeps `error` and `warning`, `low` and `all` keep everything.
+`--severity` takes `error`, `warning` or `info`, or the older five-level names: `critical` and `high` keep `error` findings, `medium` keeps `error` and `warning`, `low` and `all` keep everything. Risk score: 0 worst, 100 best; below 50 means significant EMC risk.
 
-### Risk Score
+## When X, read Y (under `$EM/references/`)
 
-Each rule ID contributes at most 3 findings to the score (worst severity first). This prevents per-net rules like GP-001 from saturating the score on 2-layer boards. All findings are still reported — only the score is capped.
-
-`penalty = sum(severity weight × confidence weight, worst 3 per rule)`, `score = max(0, min(100, 100 - penalty))`; weights error 12, warning 3, info 0; heuristic findings count half. 0 is worst and 100 best, and the score can be fractional. It covers every unsuppressed finding; `--severity` only filters the emitted list. Scores below 50 indicate significant EMC risk.
-
-## Interpreting Results
-
-**Ground plane findings** — Any `error` finding (signal crossing a void) is almost always a real problem. Fix unconditionally.
-
-**Decoupling findings** — Distance-based findings have moderate false positive rates. A cap at 6mm may be fine for a low-speed IC but problematic for a 100MHz clock buffer. Use frequency context to prioritize.
-
-**I/O filtering** — Highly relevant for cable-connected products. For board-to-board connections inside an enclosure, the risk is lower.
-
-**Diff pair findings** — Protocol-specific skew limits are well-defined. USB HS (25ps, when the part is known to be high-speed; other USB pairs get the full-speed budget), PCIe (5ps), Ethernet (50ps). Findings exceeding these limits are real issues.
-
-**PDN findings** — Anti-resonance peaks are real and cause voltage droop. SPICE-verified findings are more accurate than analytical. If a peak is flagged, add a capacitor with SRF near the peak frequency.
-
-**Emission estimates** — Order-of-magnitude estimates (±10-20 dB). Use them to prioritize frequency bands for pre-compliance testing, not to predict pass/fail.
+| Situation | Read |
+|-----------|------|
+| Rule IDs, thresholds by category, output JSON shape, risk-score formula, how to read each finding type | `rules-output-interpretation.md`, then `pcb-emc-rules.md` for rationale and sources |
+| Architecture, data flow, SPICE-enhanced mode | `emc-methodology.md` |
+| Limit values by standard (FCC, CISPR 32/25, MIL-STD-461G) | `emc-standards.md` |
+| Screening supplied spectral lines against user-supplied limits | `harmonic-limit-screen.md` |
 
 ## EMC Standards
 

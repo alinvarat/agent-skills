@@ -17,9 +17,12 @@ import _core_path  # noqa: F401
 from kicad_core.diagnostics import record
 
 # Add spice skill scripts to path for simulator imports
-_SPICE_SCRIPTS = os.path.join(os.path.dirname(__file__), '..', '..', 'spice', 'scripts')
-if os.path.isdir(_SPICE_SCRIPTS):
-    sys.path.insert(0, os.path.abspath(_SPICE_SCRIPTS))
+# The skill folder is spice-simulation here; 'spice' is the upstream name.
+for _name in ('spice-simulation', 'spice'):
+    _SPICE_SCRIPTS = os.path.join(os.path.dirname(__file__), '..', '..', _name, 'scripts')
+    if os.path.isdir(_SPICE_SCRIPTS):
+        sys.path.insert(0, os.path.abspath(_SPICE_SCRIPTS))
+        break
 
 from spice_models import spice_text  # noqa: E402
 

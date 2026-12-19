@@ -1,6 +1,6 @@
 ---
 name: ux-copy
-description: Write or review UX copy — microcopy, error messages, empty states, CTAs, confirmation dialogs and onboarding text.
+description: "Write or review UI microcopy: error messages, empty states, button labels, confirmation dialogs and onboarding text. Thai text on websites and demos goes to thai-web-copy instead; use this for English or other-language UI strings and as a pattern guide. Not for marketing pages (copywriting)."
 argument-hint: "<context or copy to review>"
 ---
 
@@ -10,7 +10,7 @@ argument-hint: "<context or copy to review>"
 
 Write or review UX copy for any interface context.
 
-For marketing headlines and campaign CTAs, use `copywriting`. Use this skill for labels and guidance within the product.
+For marketing headlines and campaign CTAs, use `copywriting`. Use this skill for labels and guidance within the product. When the strings are Thai, use `thai-web-copy` alone (its method already covers errors, empty states and buttons) and use the patterns below only for structure.
 
 ## What I Need From You
 

@@ -10,4 +10,5 @@ Read before preparing the spec; keep this template unless the user requests chan
 - Receipt: do not add "ได้รับเงินถูกต้องแล้ว". Use `doc: "receipt"`, `number` blank if absent, `customer`, items with `desc`, `qty`, `unit`, `price`; total is computed. Example: `examples/receipt.json`.
 - Quote: `out_dir`, `job_slug`, `title`, `date` (YYYY-MM-DD), `items` (`desc`, `amount`), `sections`, `terms`, `fill_in_terms`; example `examples/esp32-board.json`.
 - Price hints are examples only (use supplied prices; no assistant-chosen discounts): 1,000 THB per item is a typical placeholder.
+- Optional keys the script supports: `blank_date: true` leaves every date blank for handwriting; `customer_address` adds a buyer-address row. Use only when asked.
 - Output names: `Quotation_JOB_DATE` or `Receipt_JOB_DATE`, HTML+PDF with copied logo. `out_dir` is required (for example `~/Quotes`); job slug uses English letters/digits/hyphens/underscores.

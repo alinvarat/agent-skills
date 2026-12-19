@@ -236,8 +236,7 @@ Wireshark's **display filters** (`-Y`, dotted syntax like `http.request`) are
 filters run after dissection and are far richer. Capture broad with tcpdump,
 filter rich with tshark/Wireshark.
 
-The fast-path helper [`sk-capture`](#sources) wraps a safe, bounded
-`tcpdump -w` (it forces a packet/size limit and confirms before writing).
+No capture wrapper is installed. Bound every capture yourself with `-c <packets>` or `-G <seconds> -W 1` and write with `-w`.
 
 ---
 
@@ -387,8 +386,6 @@ specifically suspect a library-level misuse.
   `ltrace(1)`, `lsof(8)`, `ss(8)`, `ip-route(8)`.
 - Book: *The Linux Programming Interface* (Michael Kerrisk) — system calls,
   file descriptors, and sockets (background for `strace`/`lsof` reading).
-- The `sk-capture` fast-path script (this skill's manifest) wraps a bounded,
-  confirmed `tcpdump -w` capture.
 
 > [GROUNDING-GAP: strace/ltrace/lsof/tcpdump — grounded on man pages and *The
 > Linux Programming Interface* (Kerrisk); deepen on purchase]
