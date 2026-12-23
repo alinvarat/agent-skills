@@ -1,6 +1,6 @@
 ---
 name: kicad-analyzer
-description: "Run scripted audit of KiCad schematics, PCBs, Gerbers and PDF schematics (net tracing, ERC/DRC/DFM, power tree, BOM, cross-check). Use on .kicad_sch/.kicad_pcb review, \"check my board before fab\", \"ตรวจวงจร/บอร์ด\". Not for designing/editing boards (kicad-board-design)."
+description: "Run scripted audit of KiCad schematics, PCBs, Gerbers and PDF schematics (net tracing, ERC/DRC/DFM, power tree, BOM, cross-check). Use on .kicad_sch/.kicad_pcb review, \"review my PCB\", \"ERC ผ่านไหม\", \"ตรวจวงจร/บอร์ด\". Not for designing/editing boards (kicad-board-design) or the go/no-go check before ordering (pcb-fab-prep)."
 ---
 
 # KiCad Project Analysis Skill

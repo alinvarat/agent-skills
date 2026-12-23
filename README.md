@@ -88,12 +88,16 @@ Some skills reference helper scripts; paths in examples assume the skill is inst
 | [`requesting-code-review`](skills/requesting-code-review) | Ask an independent reviewer subagent to review finished work against its requirements before moving on or merging. Use after each task of a larger plan, after a major feature, before merge, or when stuck. For a hostile multi-lens review use adversarial-review. | [repo](https://github.com/alinvarat/skill-requesting-code-review) |
 | [`finishing-a-development-branch`](skills/finishing-a-development-branch) | Finish implemented work on a git branch or worktree: verify the full test suite, then let the user choose merge, pull request or keep, and clean up safely. Use when implementation is done and tests are passing. "จบงาน branch", "ควร merge ยังไง". | [repo](https://github.com/alinvarat/skill-finishing-a-development-branch) |
 | [`dispatching-parallel-agents`](skills/dispatching-parallel-agents) | Split 2 or more independent problems (different failing test files, subsystems or bugs, no shared state) across parallel subagents with focused, self-contained prompts, then integrate and verify. Use on "run these in parallel", several unrelated failures. Not for related failures or exploratory debugging. | [repo](https://github.com/alinvarat/skill-dispatching-parallel-agents) |
+| [`mobile-design`](skills/mobile-design) | Design, critique or harden phone and tablet app screens for iOS and Android in any stack. | [repo](https://github.com/alinvarat/skill-mobile-design) |
+| [`ux-flow-designer`](skills/ux-flow-designer) | Plan a new app before visual design: use cases, screen map, user flows and clickable HTML wireframes. | [repo](https://github.com/alinvarat/skill-ux-flow-designer) |
 
 ## Third-party sources
 
 - `test-driven-development`, `brainstorming`, `receiving-code-review`, `requesting-code-review`, `finishing-a-development-branch`, `dispatching-parallel-agents` are adapted from [obra/superpowers](https://github.com/obra/superpowers) by Jesse Vincent (MIT). Each keeps `references/NOTICE.md`.
 - `kicad-analyzer`, `emc-precompliance`, `spice-simulation` are adapted from [aklofas/kicad-happy](https://github.com/aklofas/kicad-happy) by Andrew Klofas (MIT); `kicad-analyzer` keeps the upstream `LICENSE`.
 - `adversarial-review`, `structured-review`, `phased-plan`, `execute-plan`, `worktree-isolation`, `how-it-works`, `unslop`, `reflect`, `meditate`, `ruminate` are adapted from [poteto/noodle](https://github.com/poteto/noodle), [poteto/how](https://github.com/poteto/how) and [poteto/brainmaxxing](https://github.com/poteto/brainmaxxing) by Lauren Tan (MIT). Each keeps `references/NOTICE.md`.
+- `mobile-design` is adapted from [RubenGlez/mobile-design](https://github.com/RubenGlez/mobile-design) (MIT) and keeps the upstream `LICENSE`.
+- `ux-flow-designer` is adapted from [ThomasPraun/ux-flow-designer](https://github.com/ThomasPraun/ux-flow-designer) (MIT) and keeps the upstream `LICENSE`.
 
 Some skills are adapted from open-source projects; each keeps its upstream license and names its source in its own `README.md`: caveman (Apache-2.0), copywriting, product-marketing and sales-enablement (MIT), design-critique and ux-copy (Apache-2.0), hallmark (MIT), ponytail (MIT), ui-ux-pro-max (MIT).
 

@@ -1,6 +1,6 @@
 ---
 name: structured-review
-description: Interactive review of a plan or code change through Architecture, Code Quality, Tests and Performance, with numbered issues and lettered options; also a post-work quality gate. Use on "review this", "check my changes", "ตรวจงานนี้", "quality gate". For a hostile multi-model challenge use adversarial-review instead.
+description: "Interactive review of a plan or code change (Architecture, Code Quality, Tests, Performance) with numbered issues and options; also a post-work gate. Use on \"review this\", \"check my changes\", \"ตรวจงานนี้\". Not for a plain code or diff review (code-review), subagent review (requesting-code-review) or red-teaming (adversarial-review)."
 ---
 
 # Structured review

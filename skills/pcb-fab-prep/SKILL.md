@@ -1,6 +1,6 @@
 ---
 name: pcb-fab-prep
-description: "Audit a finished KiCad board and export verified Gerber, drill and requested BOM/CPL files before fabrication."
+description: "Audit a finished KiCad board and export verified Gerber, drill and requested BOM/CPL files before fabrication, ending in ready or not ready; does not order. Use when asked 'export Gerber', 'เตรียมไฟล์ส่งโรงงานผลิต PCB', 'เช็กบอร์ดก่อนส่งโรงงาน', 'ทำไฟล์สั่งบอร์ด'. Not for designing boards (kicad-board-design), scripted audit (kicad-analyzer) or part matching (jlcpcb-parts-matcher)."
 ---
 
 # Prepare PCB production files
